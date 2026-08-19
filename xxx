@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curs de Chitară, Pian și Teorie Muzicală — Iulian Munteanu, Galați</title>
+<meta name="description" content="Cursuri de chitară, pian și teorie muzicală în Galați, cu profesorul Iulian Munteanu. Lecții fizice sau online, pentru copii și adulți.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#241811;
+    --paper:#f1e6d2;
+    --paper-2:#e9dabd;
+    --wood:#3f2a1f;
+    --wood-2:#2c1c14;
+    --brass:#b9853a;
+    --brass-light:#d9ab63;
+    --wine:#7a2430;
+    --line: rgba(36,24,17,0.16);
+    --line-light: rgba(241,230,210,0.28);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    margin:0 0 .4em 0;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:.72rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--brass);
+    display:block;
+    margin-bottom:.7em;
+  }
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px;}
+
+  /* Staff-line signature motif */
+  .staff{
+    width:100%;
+    height:34px;
+    display:block;
+  }
+  .staff line{stroke:var(--line);stroke-width:1;}
+  .staff.light line{stroke:var(--line-light);}
+  .staff circle{fill:var(--brass);}
+
+  /* Header */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1080px;margin:0 auto;padding:18px 28px;
+    display:flex;align-items:center;justify-content:space-between;
+    gap:20px;
+  }
+  .brand{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.05rem;
+    text-decoration:none;
+    line-height:1.2;
+  }
+  .brand span{display:block;font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.12em;color:var(--brass);text-transform:uppercase;margin-top:2px;}
+  nav ul{
+    list-style:none;display:flex;gap:28px;margin:0;padding:0;
+    font-size:.92rem;
+  }
+  nav a{text-decoration:none;position:relative;padding:4px 0;}
+  nav a:after{
+    content:"";position:absolute;left:0;bottom:-2px;width:0;height:1px;
+    background:var(--wine);transition:width .25s ease;
+  }
+  nav a:hover:after{width:100%;}
+  .menu-toggle{display:none;background:none;border:0;font-size:1.4rem;cursor:pointer;color:var(--ink);}
+
+  /* Hero */
+  .hero{
+    background:var(--wood);
+    color:var(--paper);
+    position:relative;
+    overflow:hidden;
+    padding:100px 0 70px;
+  }
+  .hero:before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 82% 18%, rgba(185,133,58,0.18), transparent 55%);
+    pointer-events:none;
+  }
+  .hero .wrap{position:relative;}
+  .hero h1{
+    font-size:clamp(2.3rem, 5vw, 3.6rem);
+    color:var(--paper);
+    max-width:14ch;
+    line-height:1.06;
+  }
+  .hero .lede{
+    max-width:46ch;
+    font-size:1.08rem;
+    color:var(--line-light);
+    margin:22px 0 34px;
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;
+    padding:14px 26px;
+    background:var(--brass);
+    color:var(--wood-2);
+    text-decoration:none;
+    border:1px solid var(--brass);
+    transition:background .2s ease, color .2s ease;
+  }
+  .btn:hover{background:transparent;color:var(--brass-light);}
+  .btn.ghost{background:transparent;color:var(--paper);border-color:var(--line-light);}
+  .btn.ghost:hover{border-color:var(--brass-light);color:var(--brass-light);}
+
+  .hero-staff{margin-top:56px;}
+
+  /* Sections */
+  section{padding:76px 0;}
+  .intro-block{
+    display:grid;grid-template-columns:1.1fr 1.4fr;gap:56px;align-items:start;
+  }
+  .intro-block h2{font-size:2rem;}
+  .intro-block ul{padding-left:0;margin:20px 0 0;list-style:none;}
+  .intro-block li{
+    padding:14px 0;border-top:1px solid var(--line);
+    display:grid;grid-template-columns:28px 1fr;gap:14px;font-size:.98rem;
+  }
+  .intro-block li:last-child{border-bottom:1px solid var(--line);}
+  .intro-block li b{font-family:'Fraunces',serif;font-weight:600;color:var(--wine);}
+
+  /* Courses */
+  .section-head{max-width:640px;margin-bottom:44px;}
+  .section-head h2{font-size:2.1rem;}
+  .courses{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+  }
+  .course-card{
+    background:var(--paper-2);
+    border:1px solid var(--line);
+  }
+  .course-card .img-wrap{aspect-ratio:4/3;overflow:hidden;}
+  .course-card img{width:100%;height:100%;object-fit:cover;filter:sepia(8%) saturate(105%);}
+  .course-card .body{padding:24px;}
+  .course-card .eyebrow{margin-bottom:.3em;}
+  .course-card h3{font-size:1.3rem;margin-bottom:.35em;}
+  .course-card p{font-size:.92rem;color:#4a3a2e;margin:0 0 18px;}
+  .course-card a{
+    font-family:'IBM Plex Mono',monospace;font-size:.74rem;letter-spacing:.06em;
+    text-transform:uppercase;text-decoration:none;color:var(--wine);
+    border-bottom:1px solid var(--wine);padding-bottom:2px;
+  }
+
+  /* About */
+  .about{background:var(--wood-2);color:var(--paper);}
+  .about .wrap{display:grid;grid-template-columns:0.9fr 1.4fr;gap:56px;align-items:center;}
+  .about-figure{
+    aspect-ratio:3/4;
+    background:linear-gradient(160deg, var(--wood), #1c120c);
+    border:1px solid rgba(241,230,210,0.18);
+    display:flex;align-items:center;justify-content:center;
+    position:relative;
+  }
+  .about-figure svg{width:60%;opacity:.85;}
+  .about h2{color:var(--paper);font-size:2rem;}
+  .about p{color:var(--line-light);font-size:1rem;margin:0 0 16px;}
+  .about .credentials{
+    margin-top:26px;display:flex;flex-wrap:wrap;gap:10px 26px;
+    font-family:'IBM Plex Mono',monospace;font-size:.74rem;letter-spacing:.05em;
+    color:var(--brass-light);text-transform:uppercase;
+  }
+  .about .socials{margin-top:28px;display:flex;gap:18px;}
+  .about .socials a{
+    font-size:.85rem;text-decoration:none;color:var(--paper);
+    border-bottom:1px solid var(--brass);padding-bottom:2px;
+  }
+
+  /* Contact */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;}
+  .contact-grid h2{font-size:2rem;}
+  form{margin-top:26px;display:flex;flex-direction:column;gap:16px;max-width:420px;}
+  label{
+    font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--wine);display:block;margin-bottom:6px;
+  }
+  input, textarea{
+    width:100%;padding:12px 14px;font-family:'Work Sans',sans-serif;font-size:.95rem;
+    border:1px solid var(--line);background:var(--paper-2);color:var(--ink);
+  }
+  input:focus, textarea:focus{outline:2px solid var(--brass);outline-offset:1px;}
+  .contact-map{
+    aspect-ratio:4/3;border:1px solid var(--line);overflow:hidden;
+  }
+  .contact-map iframe{width:100%;height:100%;border:0;filter:sepia(12%) saturate(85%);}
+  .contact-note{font-size:.85rem;color:#5a4737;margin-top:10px;}
+
+  footer{
+    background:var(--wood-2);color:var(--line-light);
+    padding:40px 0 30px;font-size:.85rem;
+  }
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;}
+  footer a{color:var(--brass-light);text-decoration:none;}
+
+  @media (max-width: 860px){
+    .intro-block, .about .wrap, .contact-grid{grid-template-columns:1fr;}
+    .courses{grid-template-columns:1fr;}
+    nav ul{
+      position:fixed;top:64px;left:0;right:0;
+      background:var(--paper);border-bottom:1px solid var(--line);
+      flex-direction:column;padding:18px 28px;gap:16px;
+      display:none;
+    }
+    nav ul.open{display:flex;}
+    .menu-toggle{display:block;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <a class="brand" href="#top">Iulian Munteanu
+      <span>Chitară · Pian · Teorie</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Deschide meniul">☰</button>
+    <nav>
+      <ul id="navList">
+        <li><a href="#cursuri">Cursuri</a></li>
+        <li><a href="#despre">Despre profesor</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Cursuri particulare · Galați</span>
+      <h1>E timpul să-ți descoperi talentul muzical.</h1>
+      <p class="lede">Chitară, pian și teorie muzicală, predate de un profesor cu studii de specialitate și ani de scenă — pentru copii și adulți, indiferent de nivel.</p>
+      <div style="display:flex; gap:14px; flex-wrap:wrap;">
+        <a class="btn" href="#cursuri">Alege un curs</a>
+        <a class="btn ghost" href="#contact">Contactează-mă</a>
+      </div>
+      <svg class="hero-staff staff light" viewBox="0 0 1000 34" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="0" y1="4" x2="1000" y2="4"/>
+        <line x1="0" y1="12" x2="1000" y2="12"/>
+        <line x1="0" y1="20" x2="1000" y2="20"/>
+        <line x1="0" y1="28" x2="1000" y2="28"/>
+        <circle cx="80" cy="20" r="4"/>
+        <circle cx="260" cy="12" r="4"/>
+        <circle cx="430" cy="28" r="4"/>
+        <circle cx="640" cy="4" r="4"/>
+        <circle cx="820" cy="20" r="4"/>
+      </svg>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap intro-block">
+      <div>
+        <span class="eyebrow">De ce aceste cursuri</span>
+        <h2>Un program construit în jurul elevului, nu al manualului.</h2>
+      </div>
+      <ul>
+        <li><b>01</b><span>Pregătire adaptată fiecărui elev, de la primii pași până la nivel avansat.</span></li>
+        <li><b>02</b><span>Îndrumare de la profesorul Iulian Munteanu, absolvent al Universității de Arte „George Enescu" din Iași.</span></li>
+        <li><b>03</b><span>Lecții fizice, la Casa de Cultură a Sindicatelor sau la domiciliu în Galați, ori online, pentru flexibilitate maximă.</span></li>
+        <li><b>04</b><span>Accent pe auz muzical, disciplină și expresivitate artistică — nu doar tehnică.</span></li>
+        <li><b>05</b><span>Lucrăm cu copii și adulți, indiferent de vârstă sau experiență anterioară.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <svg class="staff" viewBox="0 0 1000 34" preserveAspectRatio="none" aria-hidden="true">
+    <line x1="0" y1="4" x2="1000" y2="4"/><line x1="0" y1="12" x2="1000" y2="12"/>
+    <line x1="0" y1="20" x2="1000" y2="20"/><line x1="0" y1="28" x2="1000" y2="28"/>
+  </svg>
+
+  <section id="cursuri">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Cursurile</span>
+        <h2>Trei drumuri către muzică — alege-l pe al tău.</h2>
+      </div>
+      <div class="courses">
+        <article class="course-card">
+          <div class="img-wrap">
+            <img src="https://156108035-756658815930578242.preview.editmysite.com/uploads/1/5/6/1/156108035/pexels-ketan-khatri-727233733-20594227_orig.jpg" alt="Curs de chitară">
+          </div>
+          <div class="body">
+            <span class="eyebrow">Curs</span>
+            <h3>Chitară</h3>
+            <p>De la acorduri de bază la stiluri precum blues, jazz, rock, folk, latino și flamenco — un parcurs personalizat pentru fiecare elev.</p>
+            <a href="#contact">Programează o lecție →</a>
+          </div>
+        </article>
+        <article class="course-card">
+          <div class="img-wrap">
+            <img src="https://156108035-756658815930578242.preview.editmysite.com/uploads/1/5/6/1/156108035/pexels-mikhail-nilov-7570759_orig.jpg" alt="Curs de pian">
+          </div>
+          <div class="body">
+            <span class="eyebrow">Curs</span>
+            <h3>Pian</h3>
+            <p>Tehnică, repertoriu și interpretare, construite pas cu pas — potrivit atât pentru un prim contact cu pianul, cât și pentru elevi avansați.</p>
+            <a href="#contact">Programează o lecție →</a>
+          </div>
+        </article>
+        <article class="course-card">
+          <div class="img-wrap">
+            <img src="https://156108035-756658815930578242.preview.editmysite.com/uploads/1/5/6/1/156108035/pexels-pavel-danilyuk-7521308_orig.jpg" alt="Curs de teorie muzicală">
+          </div>
+          <div class="body">
+            <span class="eyebrow">Curs</span>
+            <h3>Teorie muzicală</h3>
+            <p>Bazele care fac diferența: solfegiu, armonie și auz muzical — utile oricărui instrumentist, la orice nivel.</p>
+            <a href="#contact">Programează o lecție →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="despre">
+    <div class="wrap">
+      <div class="about-figure">
+        <svg viewBox="0 0 120 140" aria-hidden="true">
+          <ellipse cx="60" cy="95" rx="34" ry="38" fill="none" stroke="#d9ab63" stroke-width="1.5"/>
+          <ellipse cx="60" cy="95" rx="18" ry="21" fill="none" stroke="#d9ab63" stroke-width="1.5"/>
+          <line x1="60" y1="14" x2="60" y2="76" stroke="#d9ab63" stroke-width="1.5"/>
+          <line x1="46" y1="14" x2="52" y2="80" stroke="#d9ab63" stroke-width="1"/>
+          <line x1="74" y1="14" x2="68" y2="80" stroke="#d9ab63" stroke-width="1"/>
+          <rect x="52" y="10" width="16" height="10" fill="#d9ab63"/>
+        </svg>
+      </div>
+      <div>
+        <span class="eyebrow">Despre profesor</span>
+        <h2>Iulian Munteanu</h2>
+        <p>Profesor de chitară, pian și teorie muzicală, cu o experiență vastă atât pe scenă, cât și la catedră. Absolvent al Universității de Arte „George Enescu" din Iași, secția Chitară (2006), a cântat și a compus în numeroase proiecte muzicale, explorând stiluri diverse: blues, jazz, rock, folk, latino, flamenco, R&B și EDM.</p>
+        <p>A colaborat cu chitariști consacrați din România, printre care membri ai formației Latin Express, și susține concerte în țară printr-un proiect solo instrumental. A activat ca artist instrumentist la Teatrul Muzical „Nae Leonard" din Galați.</p>
+        <p>Ca profesor, a predat la Liceul de Artă „Dimitrie Cuclin" din Galați, la Academia de Chitară din București și la Club Fortissimo, București — acumulând ani de experiență cu elevi de toate vârstele și nivelurile. Are experiență și ca producător muzical și DJ.</p>
+        <div class="credentials">
+          <span>Univ. de Arte „George Enescu" — Iași, 2006</span>
+          <span>Teatrul Muzical „Nae Leonard" Galați</span>
+          <span>Academia de Chitară, București</span>
+        </div>
+        <div class="socials">
+          <a href="https://www.facebook.com/smartwave.iulian?locale=ro_RO" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://www.instagram.com/iulian_smartphenomenarecords/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <span class="eyebrow">Contact</span>
+        <h2>Hai să stabilim prima lecție.</h2>
+        <p>Scrie-mi numele și numărul de telefon și te sun eu înapoi, pentru a stabili programul potrivit.</p>
+        <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+          <div>
+            <label for="nume">Nume *</label>
+            <input type="text" id="nume" name="nume" required>
+          </div>
+          <div>
+            <label for="telefon">Numărul de telefon *</label>
+            <input type="tel" id="telefon" name="telefon" required>
+          </div>
+          <div>
+            <label for="mesaj">Mesaj (opțional)</label>
+            <textarea id="mesaj" name="mesaj" rows="4"></textarea>
+          </div>
+          <button type="submit" class="btn" style="border:1px solid var(--brass); cursor:pointer;">Trimite</button>
+        </form>
+        <p class="contact-note">Formularul folosește Formspree (gratuit) pentru a trimite mesajele pe email — trebuie doar înlocuit YOUR_FORM_ID cu ID-ul tău, după ce îți faci cont gratuit pe formspree.io.</p>
+      </div>
+      <div>
+        <div class="contact-map">
+          <iframe
+            src="https://www.google.com/maps?q=45.429483,28.038933&z=15&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Locație Galați">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Iulian Munteanu — Cursuri de Chitară, Pian și Teorie Muzicală, Galați</span>
+    <span><a href="#top">Sus ↑</a></span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const toggle = document.getElementById('menuToggle');
+  const list = document.getElementById('navList');
+  toggle.addEventListener('click', () => list.classList.toggle('open'));
+  list.querySelectorAll('a').forEach(a => a.addEventListener('click', () => list.classList.remove('open')));
+</script>
+
+</body>
+</html>
